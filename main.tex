@@ -121,16 +121,19 @@ $^{5}$Max-Planck-Institut f\"ur Astrophysik, Karl-Schwarzschild-Stra{\ss}e 1, 85
 \begin{abstract}
 \ksf{NOTE TO COAUTHORS (hi!): please define a macro with your initials and favorite color and comment in tex, do not use overleaf comment feature! thanks :)}
 
-Galaxy clustering contains rich cosmological information down to nonlinear scales; however, methods to extract this information are currently limited by the high cost of cosmological $N$-body simulations and by the fidelity of galaxy bias modeling.
-We develop a new approach to generating approximate yet robust galaxy mocks: we employ the \mtm full-field emulator to generate particle displacement fields, and the hybrid Lagrangian bias expansion approach to flexibly model biased tracers.
-We create a suite of (1 $\Gpch$)$^3$ second-order bias fields at $z=0$ spanning 10,000 different cosmologies, and weight these with multiple bias and noise parameter sets, resulting in 320,000 mock 3D galaxy density fields.
+Galaxy clustering contains rich cosmological information down to nonlinear scales; however, methods to extract this information are currently limited by the high cost of $N$-body simulations and the fidelity of galaxy bias modeling.
+We develop a new approach to generating approximate yet robust galaxy mocks: we employ the \mtm full-field emulator to generate particle displacement fields, and the hybrid Lagrangian bias expansion to model biased tracers.
+We create a suite of (1 $\Gpch$)$^3$ second-order bias fields at $z=0$ spanning 10,000 different cosmologies; weighting with multiple bias and noise parameter sets results in 320,000 mock 3D galaxy density fields.
 We train a simulation-based inference (SBI) model on the galaxy--galaxy power spectrum $\pk$, the galaxy--matter power spectrum $\pgm$, and the galaxy bispectrum $\bispec$.
-To test generalizability, we apply it to an independent $N$-body simulation populated with LRG-like galaxies using extended SubHalo Abundance Matching, and achieve unbiased cosmological constraints.
-Our results show that $\pgm$ is critical for breaking parameter degeneracies, and that including $\bispec$ improves precision, on $\om$ by $\PrecPctShameOodFidPkPgmBVsPkPgmOmegaC\%$, $\sig$ by $\PrecPctShameOodFidPkPgmBVsPkPgmSigmaEight\%$ and $\bo$ by $\PrecPctShameOodFidPkPgmBVsPkPgmBo\%$. \ksf{uh oh, these numbers changed with the new run and got worse... check on this after fiducial ensemble is set}
-In convergence tests, we find that 20,000 mocks are sufficient for $\pgg$, beyond 320,000 are necessary for $\stats$, and that additional bias parameter sets \new{yield gains similar to those from additional cosmologies}. 
-These findings are useful for guiding future SBI approaches for galaxy clustering, and demonstrate a promising path towards optimal inference and many other potential applications.
+To test generalizability, we consider an independent $N$-body simulation populated with LRG-like galaxies using extended SubHalo Abundance Matching, and achieve largely unbiased constraints on both cosmology and galaxy bias parameters.
+%We find that $\pgm$ is critical for breaking parameter degeneracies, and that including $\bispec$ improves precision, on $\om$ by $\PrecPctShameOodFidPkPgmBVsPkPgmOmegaC\%$, $\sig$ by $\PrecPctShameOodFidPkPgmBVsPkPgmSigmaEight\%$ and $\bo$ by $\PrecPctShameOodFidPkPgmBVsPkPgmBo\%$.
+%\new{We find $\pk$ alone constrains $\om$ well but suffers from projection effects for $\sig$ and $\bo$; including $\bispec$ does not improve this, but does provide tight and unbiased constraints on higher order bias parameters $\bt$ and $\bs$. 
+%We show that $\pgm$ is critical for breaking parameter degeneracies, with the full statistics combination resulting in a $\RelErrShameOodFidPkPgmBSigmaEight\%$ constraint on $\sig$ and $\RelErrShameOodFidPkPgmBOmegaC\%$ on $\om$.}
+\new{We find that $\pgm$ is critical for breaking parameter degeneracies, with the full statistics combination contraining $\sig$ to $\RelErrShameOodFidPkPgmBSigmaEight\%$ and $\om$ to $\RelErrShameOodFidPkPgmBOmegaC\%$, and that $\bispec$ drives the constraints on the higher order bias parameters.}
+In convergence tests, we find that while $\sim$20,000 mocks are sufficient for $\pgg$, beyond 320,000 are necessary for $\stats$, and that additional bias parameter sets \new{yield gains similar to those from additional cosmologies}.
+%These findings are useful for guiding future SBI approaches for galaxy clustering and demonstrate a promising path towards robust and optimal inference.
+These findings guide the way for robust SBI for galaxy clustering.
 The \mmocks suite is available at \url{this url}.
-\ksf{note: if we use only top model instead of ensemble, the gain from Bggg jumps to 39\% for sigma8, which is significantly different. let's discuss using the top-3 ensemble vs just top model}
 \ksf{right around 250-word limit}
 \end{abstract}
 
@@ -219,7 +222,9 @@ We discuss the implications of our results in \S\ref{sec:discussion}, and summar
 \begin{figure*}
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_schematic.pdf}
-\caption{Schematic overview of the \mmocks suite and simulation-based inference procedure. For our forward model, we start with an initial conditions field based on input cosmological parameters, and apply the Zel'dovich approximation to obtain first-order displacements; these are then are passed to the \mtm emulator which predicts the $N$-body displacement field. Using these as inputs to the hybrid Lagrangian bias expansion, we produce second-order Lagrangian bias fields advected to Eulerian space; these compose the core of the \mmocks suite. These are then combined with a choice of bias parameters, as well as a full-field noise model. The combined tracer fields and associated parameters are used to train a neural posterior estimator, which conditioned on test data can then predict the associated parameters. \dsj{why ``Eulerian bias field'' and not ``Lagrangian bias fields''?} \ksf{they are lagrangian bias fields advected to eulerian space, which does make them eulerian bias fields but emphasizes that we use the Lagrangian bias expansion, rather than directly in Eulerian space, which is different, in my understanding. does that sound right / does the language make sense to everyone?} \mpi{I love this figure.} \ksf{yay thanks!} \ksf{TODO: slight mod of figure, prior should point to training data?}}
+\caption{Schematic overview of the \mmocks suite and simulation-based inference procedure. For our forward model, we start with an initial conditions field based on input cosmological parameters, and apply the Zel'dovich approximation to obtain first-order displacements; these are then are passed to the \mtm emulator which predicts the $N$-body displacement field. Using these as inputs to the hybrid Lagrangian bias expansion, we produce second-order Lagrangian bias fields advected to Eulerian space; these compose the core of the \mmocks suite. These are then combined with a choice of bias parameters, as well as a full-field noise model. The combined tracer fields and associated parameters are used to train a neural posterior estimator, which conditioned on test data can then predict the associated parameters. \dsj{why ``Eulerian bias field'' and not ``Lagrangian bias fields''?} \ksf{they are lagrangian bias fields advected to eulerian space, which does make them eulerian bias fields but emphasizes that we use the Lagrangian bias expansion, rather than directly in Eulerian space, which is different, in my understanding. does that sound right / does the language make sense to everyone?} \mpi{I love this figure.} \ksf{yay thanks!} 
+%\ksf{TODO: slight mod of figure, prior should point to training data?}
+}
 \label{fig:schematic}
 \end{figure*}
 
@@ -284,8 +289,9 @@ We start from a random realization of the initial Gaussian field on a $N_\mathrm
 We pass the ZA displacement field to \mtm (\S\ref{sec:mtm}), which outputs the emulated $N$-body displacement field.
 We compute the Lagrangian operators based on the linear density field, smoothing these with a damping scale of $k=0.75\,\hMpc$.
 We then perform the advection to Eulerian space: The tracers are deposited onto a grid in Eulerian space with a cloud-in-cell (CIC) assignment, with positions given by the simulation displacement field and weights given by Lagrangian operators \dsj{We smoothing then advect. Have we checked the opposite order, advect then smooth? Or is there a reason to do the smoothing in Lagrangian, not Eulerian space?} \ksf{im not sure about this, i dont think i checked explicitly; marcos/raul?}\mpi{You don't have that choice, you always need to smooth the lagrangian weights since you need to define the value of the density field your particle have in lagrangian coordinates. Therefore, the smaller smoothing scale you can get is the cell size. You can smooth again in Eulerian space, but what for?} \dsj{Actually, it is kind of obvious you should/must smooth in Lagrangian space, but we also smooth in Eularian space, that's what the $k_{\rm max}$ cut we impose amounts to} \ksf{ah yes i agree; i added a clause to the k-cut part about this}.
-\new{We check that the fields do not suffer from aliasing issues. First for constructing the operator fields, the quadratic fields have no power above twice the smoothing scale, and this is within the Nyquist frequency ($k_\mathrm{Nyq}=1.61\hMpc$) so there is no wrapping. Second for the particle deposition, we test depositing on a higher resolution mesh of $1024^3$ and find that our choice of $512^3$ changes the power spectrum by $\sim$$10^{-5}$, two orders of magnitude below the estimated noise.}
-This gives five bias fields in Eulerian space, $\{\mathcal{O}\}$: weighting the Lagrangian density field by the constant $\mathbb{1}$ gives the homogeneous field; by $\delta_L(\qq)$, the linear density field; by $\delta_L^2 (\qq) - \langle \delta^2 \rangle$, the quadratic density field; by $s^2(\qq) - \langle s^2 \rangle$, the tidal field; and by $\nabla^2 \delta_L(\qq)$, the Laplacian.
+\new{We check that the fields do not suffer from aliasing issues. First for constructing the operator fields, the quadratic fields have no power above twice the smoothing scale, and this is within the Nyquist frequency ($k_\mathrm{Nyq}=1.61\hMpc$) so there is no wrapping.
+Second for the particle deposition, we test depositing on a higher resolution mesh of $1024^3$ and find that our choice of $512^3$ changes the power spectra by less than $0.01\%$ at the Nyquist frequency of our box, and the bispectrum by less than $0.1\%$, at least an order of magnitude below the expected noise in all cases.}
+This procedure gives five bias fields in Eulerian space, $\{\mathcal{O}\}$: weighting the Lagrangian density field by the constant $\mathbb{1}$ gives the homogeneous field; by $\delta_L(\qq)$, the linear density field; by $\delta_L^2 (\qq) - \langle \delta^2 \rangle$, the quadratic density field; by $s^2(\qq) - \langle s^2 \rangle$, the tidal field; and by $\nabla^2 \delta_L(\qq)$, the Laplacian.
 These fields can be weighted by the bias coefficients and summed to produce an overall tracer field $\delta_g$.
 
 We perform two postprocessing steps on these fields.
@@ -303,8 +309,6 @@ We call these suites \mmocks (a portmanteau of the words ``much\'isimos'', Spani
 
 \subsection{Modeling noise at the field level}
 \label{sec:noise}
-
-\ksf{technically this is a postprocessing step only needed for the SBI part, is it fine here?}
 
 We require a model for stochastic noise in order to model realistic discrete galaxy populations.
 This can be modeled at the level of each summary statistic, but our goal is to make this suite usable for a wide range of statistics as well as field-level analyses; we thus desire a field-level noise model.
@@ -423,7 +427,6 @@ The algorithm constructs a standard LH on the coarse cells, and then fills in th
 It then performs random permutations of rows and cells that still preserve the LH structure but remove any deterministic structure from the filling procedure, resulting in a random realization of two nested LHs. 
 This is then repeated for subsequent layers by adding finer and finer grids.
 A python implementation of this algorithm along with validation tests are available in the \texttt{gethypercube}\footnote{\url{http://github.com/kstoreyf/gethypercube}} package.
-\ksf{i may include an appendix detailing my nested-LH package! thoughts?}\mpi{anything is fine with me} \dsj{Me too, go for it!}
 Though the LHs at all levels are exact (the samples live in disjoint intervals across all the dimensions), they are not guaranteed to have optimal space-filling properties compared to an optimized single-level LH.
 Optimizations are possible but very time-consuming, so we use the standard nested hypercube (with the randomization described above); this still achieves LHs that have significantly better space-filling properties across all levels than either taking random subsets of a top-level LH, or stacking bottom-level LHs.
 The use of LH-distributed parameters has been shown to be important for accurate and robust training, so we expect that this nested strategy leads to robustness in our convergence tests, which are a key result of this work \mpi{it is unclear to me if we achieved this in the end because of the later issues with convergence, maybe we can soften these claims? Otherwise we didn't achieve a key result of this paper}. \dsj{I would think scrambled Sobol sequence would be more optimal and naturally extensible, so the nesting thing isn't an issue for adding bias/noise samples on top of cosmology. If provides uniform coverage not just for the whole parameter set, but also for projected subspaces for parameters, which LHC doesn't.}
@@ -529,13 +532,14 @@ An overview of these test suites, as well as the training set, is shown in Table
 \end{table}
 
 Our first test set is a \emph{cosmic variance set}.
-For this we use the \mmocks pipeline to construct 1,000 additional mocks each with different random seeds, all at the same fixed cosmology; we choose this to be the same cosmology as the SHAMe high-fidelity mock test described below: $\Omega_\mathrm{c}=0.309$, $\sig=0.816$, $\h=0.677$, $\ob=0.0486$, and $n_\mathrm{s}=0.967$.
-We fix the bias parameters to those measured from that mock, and use these to combine the bias fields into a tracer field for each realization.
-For the noise parameters, we cannot measure these from the mock directly (they are very poorly constrained); to identify realistic noise parameters, we generate 1,000 sets of noise parameters and add the resulting noise field to each of the 1,000 mocks, obtaining tracer fields that have the same cosmology and bias parameters but different noise parameters. 
-We compute the statistics of these fields, and then compute the reduced $\chi^2$ between them and the statistics of the SHAMe high-fidelity mock with fiducial number density $\nbarfid$. 
-Specifically, we use $\pk$ and $\bispec$ with the fiducial $\kmax$ choices (the noise model does not affect $\pgm$, as discussed in \S\ref{sec:noise}, so we exclude it), and  choose the set of noise parameters that gives the lowest $\chi^2$. 
-\ksf{this changed slightly in v2, TODO update! (it's better now!)}
-We then use this single set noise parameters matched to the SHAMe high-fidelity mock to compute the noise terms of our model, using 1,000 different Gaussian noise field realizations $\epsilon_G$, and combine this with the noiseless term from only the bias fields to obtain our final set of 1,000 cosmic variance mocks at fixed cosmology, bias, and noise parameters, only varying the random seeds.
+For this we use the \mmocks pipeline to construct 1,000 additional mocks each with different random seeds, all at the same fixed cosmology, bias and noise parameters, which we choose to match those of our SHAMe high-fidelity mock with fiducial number density $\nbarfid$ (described below).
+The cosmology is that of \cite{collaboration_planck_2014}, and we fix the bias parameters to those measured from that mock, both detailed below.
+\new{For the noise parameters, we cannot measure these from the mock directly (they are very poorly constrained in the fits, see Figure~\ref{fig:shame_full_posteriors}).
+In order to select noise parameters that reproduce the SHAMe high-fidelity mock, we first generate ``phase-matched mocks'' with the same initial conditions and cosmological parameters as that mock, but run with our forward model.
+As the tracer field is linear in the bias and noise parameters, $\pk$ is quadratic, and we compute the cross spectra between the bias and noise fields as a basis; the $\bispec$ is cubic, and we use a polynomial fit to reduce computation.
+Fixing the bias parameters to their measured values, we obtain the best-fit noise parameters by minimizing the reduced $\chi^2$ summed over $\pk$ and $\bispec$ for the SHAMe high-fidelity mock (the noise model does not affect $\pgm$, as discussed in \S\ref{sec:noise}, so we exclude it), with diagonal Gaussian errors for both statistics computed from the power spectrum.}
+\ksf{this changed slightly in v2 (it's better now!)}
+We then use this single set of noise parameters along with independent realizations of the Gaussian noise field $\epsilon_G$ to generate noisy tracer fields for our final set of 1,000 cosmic variance mocks at fixed cosmology, bias, and noise parameters, only varying the phases.
 
 Our second test set is our \emph{coverage set}.
 This consists of 1,000 mocks generated with the \mmocks pipeline that span the same prior range of cosmology, bias, and noise parameters as in the training set.
@@ -571,26 +575,26 @@ We first validate our SBI pipeline on the cosmic variance test set, at fixed val
 We compute summary statistics on the test data in the same way as on the training data.
 
 For the cosmic variance test set, we compute the mean of the statistics computed on the 1,000 individual realizations, and use this as the data vector for inference.
-In Appendix~\ref{sec:meandemo}, we show that this gives consistent posteriors as combining the results of inference on each of the 1,000 mocks, with the mean and MAP closely agreeing; the posterior widths do differ by up to 5\%, but we expect the conclusions from this validation test to hold. \dsj{I don't understand what the second part of this sentence means, about expecting the conclusions to hold. We expect them to hold when? In the more stringent test with out-of-distribution data? They don't agree on the width of the posterior, but one is the correct thing, and the other is not, so we should state what direction the disagreement is in. It looks to me like the inference-on-mean runs are 5\% overconfident, is that right?}
-\ksf{hm, i mean that the conclusions are all either qualitative or relative, so this 5\% difference shouldn't make a difference on those. tbh our conclusions don't really rest on this, it's more of a qualitative check that the posteriors are unbiased after accounting for cosmic variance; and a note to the community that things don't go super wild using SBI for inferring on the mean, even though there's not a clear statistical interpretation of this. curious what you think of the appendix itself?}
+In Appendix~\ref{sec:meandemo}, we show that this gives consistent posteriors as combining the results of inference on each of the 1,000 mocks, with the mean and MAP closely agreeing; the posterior widths differ by 1--7\% across the parameters, but we expect the \new{qualitative and relative quantitative} conclusions from this validation test to hold. \dsj{I don't understand what the second part of this sentence means, about expecting the conclusions to hold. We expect them to hold when? In the more stringent test with out-of-distribution data? They don't agree on the width of the posterior, but one is the correct thing, and the other is not, so we should state what direction the disagreement is in. It looks to me like the inference-on-mean runs are 5\% overconfident, is that right?}
+\ksf{hm, i mean that the conclusions are all either qualitative or relative, so this 5\% difference shouldn't make a difference on those. tbh our conclusions don't really rest on this, it's more of a qualitative check that the posteriors are unbiased after accounting for cosmic variance; and a note to the community that things don't go super wild using SBI for inferring on the mean, even though there's not a clear statistical interpretation of this. curious what you think of the appendix itself? also, i dont think one is clearly the correct thing, for the comparison we're doing this recentering and pooling thing. i think there's just not a great way to combine cosmic variance samples}
 This inference on the mean has the benefit of averaging out the effects of cosmic variance to obtain the mean constraint and allowing us to visualize a typical contour, as well as being signficantly faster. \dsj{This is only an benefit if training hasn't produced a model that learns something about the cosmic variance and performs poorly in absence of it.} \ksf{sure, i think this isn't a given, it's a bit surprising actually. but the results of this test/appendix show that it does at the 5\% level for the widths, 1\% for the mean. given this, are you still not comfortable with showing or discussing these mean results? (im open to discussing, we've been going back and forth about it!)}
-The posteriors are shown in Figure~\ref{fig:cosmic_variance_contours} for three key parameters, $\om$, $\sig$, and $\bo$; we infer and marginalize over the other bias parameters and the noise parameters.
-(The full contour plot is shown in Fig.~\ref{fig:cosmic_variance_full_posteriors}.)
+The posteriors are shown in Figure~\ref{fig:cosmic_variance_contours} for the cosmological parameters $\om$ and $\sig$ and the bias parameters $\bo$, $\bt$, $\bs$, and $\bl$; we infer and marginalize over the noise parameters.
 
-\begin{figure}
+\begin{figure*}
 \centering
-\includegraphics[width=\columnwidth]{figures/fig3_cosmic_variance_contours.pdf}
-\caption{Posteriors for the key parameters $\om$, $\sig$, and $\bo$ inferred from the mean of the statistics over our fixed-parameter cosmic variance test set, for each of the statistics combinations considered. The inclusion of $\pgm$ breaks the $\sig-\bo$ degeneracy, providing tight and unbiased constraints on the parameters; adding $\bispec$ tightens the constraints. The other bias parameters and the noise parameters are inferred and marginalized over; the full posterior plot is shown in Fig.~\ref{fig:cosmic_variance_full_posteriors}.}
+\includegraphics[width=0.65\textwidth]{figures/fig3_cosmic_variance_contours.pdf}
+\caption{Posteriors for the cosmological parameters $\om$, $\sig$ and the bias parameters $\bo$, $\bt$, $\bs$, $\bl$ inferred from the mean of the statistics over our fixed-parameter cosmic variance test set, for each of the statistics combinations considered. The inclusion of $\pgm$ breaks the $\sig-\bo$ degeneracy, providing tight and unbiased constraints on the parameters; adding $\bispec$ tightens the constraints. The noise parameters are inferred and marginalized over.}
 \label{fig:cosmic_variance_contours}
-\end{figure}
+\end{figure*}
 
 While $\pk$ on its own provides significant constraining power on $\om$, it results in a weak constraint on $\bo$ and a weak, biased constraint on $\sig$ \mpi{just for curiosity, do we know if $S_8$ suffers from the same problem or would it be an alternative?} \dsj{Based on the contour in the $\Omega_{\rm cold}$ column, the principle axes are already vertical/horizontal, so unless some weird project effects are happening, $\Omega_{\rm cold}$ is already the tightest-constrained direction in that subspace. The $S_8$-type parameter is more relevant for the weak lensing/cluster count situation, where you measure the amplitude of density fluctuations weighted by how much matter there is to lense/collapse, so $\Omega_{\rm m}$ affects the amplitude itself $\sim \sigma_8 \Omega_{\rm m}^a$ for some $a$. That isn't the situation with $P_{gg}$, where we directly use the 3D distribution of galaxies to trace the underlying matter field.} \ksf{yes i agree with drew's explanation! and i did check it for fun, and it is similarly as weakly constrained as sigma8 with just pk (the full stats combo does constrain it well)}. 
-The weakness of these constraints is expected as a result of the perfect degeneracy between $\sig$ and $\bo$ in the power spectrum (as $\pk = (\bo\sig)^2 \hat{P}(k)$); we check that the combination $\sig\bo$ is accurately constrained.
-Including $\bispec$ interestingly only slightly increases the precision on $\om$; further, it does not improve the bias on $\sig$ or $\bo$.
+This is expected as a result of the perfect degeneracy between $\sig$ and $\bo$ in the power spectrum (as $\pk = (\bo\sig)^2 \hat{P}(k)$), and we hypothesize that the weak constraints present as a bias as a result of projection effects; we check that the combination $\sig\bo$ is accurately constrained.
+Including $\bispec$ interestingly does not tighten the constraints on $\om$; further, it does not improve the bias on $\sig$ or $\bo$.
 Notably, it does signficantly increase the precision on the higher-order bias parameters $\bt$ and $\bs$.
 We see that using the statistics combination $\pk+\pgm$ produces unbiased constraints on $\sig$ and $\bo$; this is expected as $\pgm$ is able to break their degeneracy (as $\pgm = \bo\sig^2 \hat{P}(k)$).
-This corroborates our hypothesis that the bias observed in $\sig$ for $\pk$ and $\bispec$ is likely a result of projection effects caused by a lack of constraining power.
-The full statistics combination $\pk$ + $\pgm$ + $\bispec$ preserves the unbiased constraints, and the bispectrum adds an additional improvement of constraining power compared to $\pk+\pgm$: it improves $\om$ by $\PrecPctCVMeanPkPgmBVsPkPgmOmegaC\%$, $\sig$ by $\PrecPctCVMeanPkPgmBVsPkPgmSigmaEight\%$, and $\bo$ by $\PrecPctCVMeanPkPgmBVsPkPgmBo\%$; it has an even stronger effect on the bias parameters, improving $\bt$ by $\PrecFactorCVMeanPkPgmBVsPkPgmBt\times$, $\bs$ by $\PrecFactorCVMeanPkPgmBVsPkPgmBsTwo\times$, and $\bl$ by $\PrecFactorCVMeanPkPgmBVsPkPgmBL\times$.
+This corroborates our expcetation that the bias observed in $\sig$ for $\pk$ and $\bispec$ is likely a result of projection effects caused by a lack of constraining power.
+\new{The full statistics combination $\pk$ + $\pgm$ + $\bispec$ preserves the unbiased constraints, and the bispectrum adds a moderate improvement in constraining power compared to $\pk+\pgm$, improving $\sig$ by $\PrecPctCVMeanPkPgmBVsPkPgmSigmaEight\%$ and $\bo$ by $\PrecPctCVMeanPkPgmBVsPkPgmBo\%$.
+For the higher order bias parameters, the bispectrum increases the precision on $\bt$ by $\PrecFactorCVMeanPkPgmBVsPkPgmBt\times$ and $\bl$ by $\PrecFactorCVMeanPkPgmBVsPkPgmBL\times$.}
 The noise parameters are all poorly constrained, recovering the prior; however, we check that marginalizing over these is necessary and sufficient for unbiased constraints.
 
 These tight, unbiased constraints on the cosmology and bias parameters with the full data vector considered serve as a validation of our inference approach.
@@ -613,7 +617,7 @@ In Figure~\ref{fig:coverage_binned_diff}, we show the differences between the pr
 The predicted value is the mean of the inferred posterior; we check that the behavior is very similar for the maximum a posteriori (MAP) values.
 For $\pk$, we see that for all of the parameters there is a bias that increases with distance from the center of the prior, with a bias high at smaller true values and low at higher values.
 This is expected when the statistic does not provide significant constraining power on the parameter, as is the case with $\pk$, as the prediction will tend towards the mean.
-Including $\bispec$ improves the parameter-dependent bias for all parameters, and also generally tightens the range of the residuals.
+Including $\bispec$ moderately improves the parameter-dependent bias for all parameters, and also generally tightens the range of the residuals.
 For $\pk+\pgm$, we can see that the bias on $\sig$ improves significantly, as $\pgm$ breaks the degeneracy with $\bo$ and thus provides stronger constraining power on all parameters and avoids projection effects, as we saw in the cosmic variance test set.
 $\pgm$ also improves the accuracy and precision of the constraints on $\om$ and $\bo$.
 Further including $\bispec$ helps marginally for all parameters, and this full parameter combination $\stats$ yields largely unbiased results across the coverage set, indicating that our inference is robust across the prior.
@@ -629,14 +633,14 @@ There are still slight biases for $\stats$ at the edges of the prior range, part
 The residuals shown above only quantify the accuracy of the means of the posteriors; to assess the inferred uncertainties, we compute the coverage of the samples, defined as the fraction of samples for which the true value falls within the predicted uncertainty range, as a function of the given level of uncertainty.
 For instance, for a credibility level of 68\%, 68\% of the samples should have the truth fall within their predicted 68\% error region (``empirical coverage'').
 A higher empirical coverage compared to credibility level indicates underconfidence, while lower indicates overconfidence.
-This coverage (or probability-probability) plot is shown in Figure~\ref{fig:coverage_pp_center500}, for the 500 mocks of the coverage set closest to the center of the prior in $\om$, $\sig$, and $\bo$.
+This coverage (or probability-probability) plot is shown in Figure~\ref{fig:coverage_pp_center500}, for the half of the mocks of the coverage set closest to the center of the prior in $\om$, $\sig$, and $\bo$.
 We see that the inferred uncertainties are generally quite well calibrated for all three key parameters.
-Using only $\pk$ or $\pk+\bispec$ results in a slight underconfidence in the posteriors, at the level of $0.1-0.25\sigma$ (assuming a Gaussian distribution centered on the truth).
-The full statistics combination $\pk+\bispec+\pgm$ results in improved calibration of the uncertainties, with only slight fluctuations.
+Using only $\pk$ or $\pk+\bispec$ results in a slight underconfidence in the posteriors, at the level of $\sim$$0.1$--$0.25\sigma$ (assuming a Gaussian distribution centered on the truth).
+The full statistics combination $\pk+\bispec+\pgm$ results in improved calibration of the uncertainties, with a slight underconfidence of less than $\sim$$0.1$.
 We note that for this check, we have excluded the mocks on the edges of the prior to isolate the assessment of the SBI-inferred uncertainties; when we make the coverage plot for all 1,000 mocks of the coverage set, we do see some overconfidence.
 This is a result of the biases towards the edges of the prior which cause the uncertainty regions to not sufficiently cover the truth, and the uncertainty estimates do not fully compensate for this bias.
 
-\new{Overall, these results show that our inference pipeline can accurately recover the cosmological and bias parameters across the most of the prior range for the full statistics combination; while edge effects cause slight biases towards the edges of the prior (most notably for the high end of $\om$), the means are predicted at the $\sim$0.01 level for both $\om$ and $\sig$. 
+\new{Overall, these results show that our inference pipeline can accurately recover the cosmological and bias parameters across most of the prior range for the full statistics combination; while edge effects cause slight biases towards the edges of the prior (most notably for the high end of $\om$), the means are predicted at the 1--2\% level for both $\om$ and $\sig$. 
 The uncertainties as given by the predicted posteriors are well-calibrated for all of the key parameters.}
 \mpi{I find this sentence a bit too vague. If you intend to make a summary, can you specify the range?} \ksf{good call, updated!}
 
@@ -644,59 +648,46 @@ The uncertainties as given by the predicted posteriors are well-calibrated for a
 \subsection{Out-of-distribution recovery test: SHAMe high-fidelity mock}
 \label{sec:res_shame}
 
-\begin{figure}
-\centering
-\includegraphics[width=\columnwidth]{figures/fig6_shame_contours.pdf}
-\caption{Posteriors for the key parameters $\om$, $\sig$, and $\bo$ for our out-of-distribution SHAMe high-fidelity mock with fiducial number density $\nbarfid$, for each of the statistics combinations considered. The recovered parameters with the full statistics combination are unbiased within $1\sigma$, and the statistics show similar constraining power as in the in-distribution test. The full posterior plot is shown in Fig.~\ref{fig:shame_full_posteriors}.}
-\label{fig:shame_contours}
-\end{figure}
-
-The results of our SBI pipeline on our SHAMe high-fidelity test mock with fiducial number density $\nbarfid$ are shown in Figure~\ref{fig:shame_contours} for the key parameters (the full contours are shown in Figure~\ref{fig:shame_full_posteriors}).
-We obtain generally unbiased constraints on the cosmological and bias parameters when using the full statistics combination, with $\om$, $\sig$, and $\bo$ all within $1\sigma$ from the true values.
-\new{(The value of $\b1$ is recoverd right around $1\sigma$; we investigate this further below.)}
-The trends for the statistics generally follow those seen in the cosmic variance test set (\S\ref{sec:res_indist} and Figure~\ref{fig:cosmic_variance_contours}), with $\pgm$ breaking the degeneracy between $\sig$ and $\bo$, and $\bispec$ improving constraints significantly for the bias parameters and moderately for the cosmological parameters.
-For the SHAMe high-fidelity mock data, we obtain a $\PrecPctShameOodFidPkPgmVsPkOmegaC\%$ improvement in precision on $\om$, a $\PrecFactorShameOodFidPkPgmVsPkSigmaEight\times$ improvement on $\sig$, and a $\PrecFactorShameOodFidPkPgmVsPkBo\times$ improvement on $\bo$ when including $\pgm$ compared to $\pk$ alone; additionally including $\bispec$ results in $\PrecPctShameOodFidPkPgmBVsPkPgmOmegaC\%$, $\PrecPctShameOodFidPkPgmBVsPkPgmSigmaEight\%$, and $\PrecPctShameOodFidPkPgmBVsPkPgmBo\%$ improvements on $\om$, $\sig$, and $\bo$ respectively compared to $\pk+\pgm$.
-
-%We do see moderate biases in the values of $\bt$ and $\bs$ when using the full statistics combination, at the \FoBSigmaShameOodFidPkPgmBBt$\sigma$ and \FoBSigmaShameOodFidPkPgmBBs$\sigma$ levels, while these were on average accurately constrainted in the cosmic variance test set.
-%\new{However, the probabilistic bias approach we used for measuring these has large errors when it comes to these higher-order bias parameters, so results within a few $\sigma$ are not particularly concerning.
-%That said, some care should be taken with analyses that rely on highly accurate bias parameter inference.}
-\ksf{TODO include errors from prob. bias approach; update this section when done!}
-
 \begin{figure*}
+\centering
+\includegraphics[width=0.6\textwidth]{figures/fig6_shame_contours.pdf}
+\caption{Posteriors for the cosmological parameters $\om$, $\sig$ and the bias parameters $\bo$, $\bt$, $\bs$, $\bl$ for our out-of-distribution SHAMe high-fidelity mock with fiducial number density $\nbarfid$, for each of the statistics combinations considered. The recovered parameters with the full statistics combination are unbiased within $1\sigma$, and the statistics show similar constraining power as in the in-distribution test. The full posterior plot is shown in Fig.~\ref{fig:shame_full_posteriors}.}
+\label{fig:shame_contours}
+\end{figure*}
+
+The results of our SBI pipeline on our SHAMe high-fidelity test mock with fiducial number density $\nbarfid$ are shown in Figure~\ref{fig:shame_contours} for the cosmological parameters $\om$ and $\sig$ and the bias parameters $\bo$, $\bt$, $\bs$, and $\bl$ (the full contours are shown in Figure~\ref{fig:shame_full_posteriors}).
+We obtain unbiased constraints on the cosmological parameters when using the full statistics combination, with $\om$ and $\sig$ within $1\sigma$ from the true values.
+The trends for the statistics generally follow those seen in the cosmic variance test set (\S\ref{sec:res_indist} and Figure~\ref{fig:cosmic_variance_contours}), with $\pgm$ breaking the degeneracy between $\sig$ and $\bo$, and $\bispec$ improving constraints significantly for the bias parameters and moderately for the cosmological parameters.
+When including $\pgm$ compared to $\pk$ alone, we obtain a $\PrecPctShameOodFidPkPgmVsPkOmegaC\%$ improvement in precision on $\om$, a $\PrecFactorShameOodFidPkPgmVsPkSigmaEight\times$ improvement on $\sig$, and a $\PrecFactorShameOodFidPkPgmVsPkBo\times$ improvement on $\bo$; additionally including $\bispec$ does not change the cosmological parameter constraints but does improve $\bo$ by $\PrecPctShameOodFidPkPgmBVsPkPgmBo\%$, $\bt$ by $\PrecFactorShameOodFidPkPgmBVsPkPgmBt\times$, and $\bl$ by $\PrecFactorShameOodFidPkPgmBVsPkPgmBL\times$ compared to $\pk+\pgm$.
+
+
+\begin{figure}
     \centering
-    \includegraphics[width=0.65\textwidth]{figures/fig7_noise_impact_contours_nbars.pdf}
+    \includegraphics[width=\columnwidth]{figures/fig7_noise_impact_contours_nbars.pdf}
     \caption{Posteriors for $\pk+\bispec+\pgm$ for the key parameters, for varying number density. The pink filled contours show the results for the SHAMe high-fidelity mock data with different number densities; the orange outlined contours show the results for the $\mmocks$ mock phase-matched to the SHAMe mock, with the same parameters for the corresponding number density. \ksf{not sure this fig deserves to be this big, but adding b2 and bs2 make it too big for single col...}}
     \label{fig:noise_impact_contours_nbars}
-    \end{figure*}
+    \end{figure}
 
-\new{To investigate the effect of cosmic variance, as this is a single mock realization, we generate ``phase-matched mocks'' with the same phase as the SHAMe high-fidelity simulation, but run with our forward model.
-For these, we use the cosmological parameters of the SHAMe simulation; the measured bias parameters of the SHAMe mock with the probabilistic bias approach; and the noise parameters fit to the SHAMe mock, for each of the number densities.
+\new{
+While the cosmology is recovered within $1\sigma$, there are noticible biases, of $\FoBSigmaShameOodFidPkPgmBOmegaC\sigma$ for $\om$ and $\FoBSigmaShameOodFidPkPgmBSigmaEight\sigma$ for $\sig$; more significantly, $\bo$ shows a bias low of $\FoBSigmaShameOodFidPkPgmBBo\sigma$.     
+One possibility is that cosmic variance is contributing to these offsets, as this is a single mock realization and suffers from cosmic variance even with the fixed-and-paired technique.
+To investigate this, we generate ``phase-matched mocks'' with the same phase as the SHAMe high-fidelity simulation, but run with our forward model.
+For these, we use the cosmological parameters of the SHAMe simulation; the measured bias parameters of the SHAMe mock with the probabilistic bias approach; and the noise parameters fit to the SHAMe mock (\S\ref{sec:testsets}), for each of the number densities.
 We show the results for the full statistics combination $\stats$ on the SHAMe high-fidelity mock samples with a range of number densities in Figure~\ref{fig:noise_impact_contours_nbars}.}
 
-\new{We find that the phase-matched mocks produce posteriors very similar to that of the SHAMe high-fidelity mock, showing that the shifts are largely a result of cosmic variance.
-The parameter $\bo$, which showed the strongest bias for the SHAMe mock at the fiducial number density, is similarly biased low for the phase-matched mock, though the latter is slightly closer to the truth.
-The posteriors of the SHAMe and phase-matched mocks are closer to each other for the higher number density samples (within $0.2\sigma$ for all three key parameters \ksf{TODO check when final}), while the SHAMe mock's shift away from both the phase-matched mock and the truth are more pronounced for the lower number densities ($\sim$$0.8\sigma$ for both $\om$ and $\bo$).
-This suggests that there is a small amount of model misspecification, perhaps because of the imperfect noise model; we check that the agreement is much better for $\pk$ alone, which we expect to be well-described by the noise model.
-Despite this, the higher-order bias parameters $\bt$ and $\bs$ are recovered with very similar posteriors by both the SHAMe and phase-matched mocks, indicating that the constraints on the bias parameters are generally reliable and shifts are mostly explained by cosmic variance.}
-\ksf{Q: i am only showing the phase-matched for the full stats combo. do we want to show it for the other stats combos, in main text or appendix?}
-\ksf{TODO discuss the strong recovery of b2 and bs2 more throughout the paper if it holds!}
+\new{We find that the phase-matched mocks produce posteriors very similar to that of the SHAMe high-fidelity mock, showing that the shifts can be explained at least in part by cosmic variance.
+For the fiducial number density, the parameters $\om$ and $\sig$ agree between SHAMe and phase-matched mocks to $\ShiftSigmaMatchedShameOodFidPkPgmBOmegaC\sigma$ and $\ShiftSigmaMatchedShameOodFidPkPgmBSigmaEight\sigma$ respectively.
+The agreement is stronger with higher number density samples (within $0.1\sigma$ for the cosmological parameters), while the SHAMe mock's shift away from the phase-matched mock is more pronounced for the lower number densities ($\sim$$0.8\sigma$ for both $\om$ and $\bo$), where the offset from the truth also increases.
+Interestingly, the higher-order bias parameters $\bt$ and $\bs$ are still recovered with very similar posteriors by both the SHAMe and phase-matched mocks.
+The bias parameter $\bo$ shows an offset between the SHAMe and phase-matched mocks of $\ShiftSigmaMatchedShameOodFidPkPgmBBo\sigma$ for the fiducial number density, which explains less than half of SHAMe's bias of $\FoBSigmaShameOodFidPkPgmBBo\sigma$ from the truth.
+This suggests that there is some remaining model misspecification, perhaps because of the imperfect noise model; we check that the agreement is much better for $\pk$ alone, which we expect to be well-described by the noise model. \ksf{TODO check}
+We also note that the cosmic variance test set mocks are on average biased low in $\bo$, at the $\FoBSigmaMeanOfCVsPkPgmBBo\sigma$ level; this can be partially explained by project effects, as we check that the peak of the high-dimensional posterior sits closer to the truth. 
+The remaining offset of $\sim$0.5$\sigma$ suggests a systematic bias, such as the network poorly sampling the area of parameter space in which the SHAMe mock sits.
+Overall, the constraints on the parameters can generally explained by cosmic variance, though there are remaining discrepancies for $\bo$ and at lower number densities that should be explored in future work.}
 
-\new{Figure~\ref{fig:noise_impact_contours_nbars} also demonstrates that} constraints on the cosmological parameters are robust to the number density across the range testsed, and interestingly the precision does not noticeably degrade with number density.
-%The constraints on the bias parameter $\bo$ do lose precision at lower number densities; this could be related to degeneracies with the noise parameters.
+\new{Figure~\ref{fig:noise_impact_contours_nbars} also shows that} constraints on the cosmological parameters are robust to the number density across the range tested, and notablely the precision only degrades slightly number density.
 We note that the noise parameters themselves are poorly constrained in all cases, as seen for the full contour plot for SHAMe at the fiducial number density (Figure~\ref{fig:shame_full_posteriors}).
 However, we check that the noise model is necessary for properly inferring the parameters; assuming noiseless training data results in strong biases in the inference.
-
-% We also show the results for inference on the mean data vectors of the cosmic variance sample, which was generated with bias and noise parameters matched to the $\nbarfid$ SHAMe high-fidelity mock sample.
-% \new{The posteriors for these matched in-distribution and out-of-distribution tests is quite similar, with comparable precision on $\om$ and $\sig$; the in-distribution mock shows moderately higher precision on $\bo$.
-% This demonstrates that our cosmic variance sample matched to the SHAMe high-fidelity mock is a good representation of the information content of a sample with those properties \dsj{what properties?}.
-% The matched in-distribution mock does show an unbiased constraint on $\sig$, while the SHAMe high-fidelity mock displays a 1$\sigma$ bias.
-% This is likely because the inference on the mean data vector approach used for the in-distribution case averages out cosmic variance, whereas for the SHAMe high-fidelity mock we have a single realizaton; though it uses the fixed-and-paired technique, we do not expect it to be immune to cosmic variance effects.}
-% \ksf{TODO test with matched phases, update this section when done!}
-
-%We additionally perform a test in which we generate a cosmic variance test set with the SHAMe bias parameters for the fiducial number density sample, but no noise.
-%We construct a noiseless training set, with the same bias fields but an independent nested LH that varies only the 4 bias parameters, and train a new SBI model.
-%When applying this model to the noiseless test set, we find that the constraints are consistent with the noisy case for $\om$, but improve signficantly for $\sig$ and $\bo$.
-%This demonstrates the constraining power lost to noise for the number density considered, even with perfect knowledge of the noise model.
 
 These tests demonstrate the generalizability of our forward model to realistic galaxy populations constructed with completely different underlying models.
 
@@ -714,8 +705,9 @@ These tests demonstrate the generalizability of our forward model to realistic g
 
 We investigate the dependence of our results on the maximum $k$ scale included in our inference, for each of the statistics.
 We keep the maximum scale for $\pk$ fixed to $\kmax=0.37\,\hMpc$, slightly below the Nyquist frequency of the box.
-We expect the galaxy-galaxy power spectrum to be accurate down to this scale: there the \mtm emulator of $N$-body displacements is shown to achieve significantly sub-percent accuracy ($\sim$0.2\%) \citep{jamieson_field_2023}, and \cite{pellejero_ibanez_hybrid-bias_2024} showed that \mtm combined with the hybrid Lagrangian bias expansion to second order achieves 1-2\% precision to $\kmax=0.6\,\hMpc$.
-(Previous works using the hybrid bias expansion with a power spectrum emulator also find sufficient accuracy down to $\kmax=0.6\,\hMpc$ \citep{hadzhiyska_hefty_2021,zennaro_bacco_2023}.)\mpi{parenthesis within parenthesis? I don't think Mr. MNRAS Smith will like this}
+We expect the galaxy-galaxy power spectrum to be accurate down to this scale: there the \mtm emulator of $N$-body displacements is shown to achieve significantly sub-percent accuracy ($\sim$0.2\%, \citealt{jamieson_field_2023}, and \cite{pellejero_ibanez_hybrid-bias_2024} showed that \mtm combined with the hybrid Lagrangian bias expansion to second order achieves 1-2\% precision to $\kmax=0.6\,\hMpc$.
+Previous works using the hybrid bias expansion with a power spectrum emulator also find sufficient accuracy down to $\kmax=0.6\,\hMpc$ \citep{hadzhiyska_hefty_2021,zennaro_bacco_2023}. \mpi{parenthesis within parenthesis? I don't think Mr. MNRAS Smith will like this} \ksf{hahaha fixed :)}
+For $\bispec$, we limit the potential maximum to $k=0.24\,hMpc$, following the findings of \cite{pellejero_ibanez_validation_2026} which show model breakdown at higher $k$.
 
 To assess the accuracy of our results, we use the figure of bias, defined as
 \begin{equation}
@@ -733,17 +725,25 @@ To assess the precision, we use the figure of merit (FoM), defined as
 which is the inverse of the volume of the allowed region, such that a higher FoM indicates tighter constraints. 
 Again we compute $\mathcal{C}$ only across the subspace considered; in one dimension, this reduces to $\mathrm{FoM}_\mathrm{1D} = 1/\sigma_\theta$.
 
-In Figure~\ref{fig:scale_dependence_fob3_nbars}, we show the figure of bias for the SHAMe high-fidelity mock for the three key parameters $\om$, $\sig$, and $\bo$ combined, as a function of the $\kmax$ of $\bispec$ and $\pgm$; when varying $\kmax^\mathrm{\bispecsh}$, we fix $\kmax^\mathrm{\pgmsh}=0.25\,\hMpc$, and when varying $\kmax^\mathrm{\pgmsh}$ we fix $\kmax^\mathrm{\bispecsh}=0.25\,\hMpc$.
-We see that using only $\pk+\bispec$ results in a bias moderately above $1\sigma$ for all number density samples, regardless of $\kmax$; this is likely largely a result of projection effects, as we have found in earlier tests.
-When including the galaxy-matter power spectrum, $\stats$, the inference is accurate for all number densities to $1\sigma$ up until $\kmax^\mathrm{\bispecsh}=0.25\,\hMpc$, where the lower number density samples begin to exhibit a slight bias.
-This aligns with the findings of \cite{pellejero_ibanez_validation_2026} that validated the hybrid bias expansion down to $\kmax=0.25\,\hMpc$.
+In Figure \ksf{TODO}, we show the figure of bias for the SHAMe high-fidelity mock for the three key parameters as a function of the overall $\kmax$ value.
+For the bispectrum, we cap the $\kmax^\mathrm{\bispecsh}$ at $0.24\,\hMpc$; we check pushing to higher $k$ and interestingly find stable results, though we still keep this limit to be conservative.
+We see that the bias is generally stable and under 1$\sigma$, with the FoB increasing for the lowest number density sample.
+We find 
 
-The statistics combination $\pk+\pgm$ results in accurate inference for all number densities through $\kmax^\mathrm{\pgmsh}=0.37\,\hMpc$.
-However, when additionally adding $\bispec$, the inference becomes biased pushing below $\kmax^\mathrm{\pgmsh}=0.25\,\hMpc$.
-\ksf{anything to cite/mention for the cross-power-spectrum accuracy?}
-It is initially odd that pushing $\pgm$ to smaller scales results in a bias only when including the $\bispec$; we speculate that this could be because our noise model does not account for noise in $\pgm$, though further investigation is merited.
-While here we have shown the dependence varying the $\kmax$ of only one statistic at a time, we also check the grid of combinations for $\kmax^\mathrm{\bispecsh}$ and $\kmax^\mathrm{\pgmsh}$, and find $\kmax^\mathrm{\bispecsh}=\kmax^\mathrm{\pgmsh}=0.25\,\hMpc$ to be the optimal combination of limiting scales; pushing either or both to smaller scales results in further bias.
-We also note that there is no clear trend with number density across the range tested.
+%We find that the figure of bias for the key parameters remains unbiased up to $\kmax=0.37$, the Nyquist frequency, for both $\pgm$ and $\bispec$ for all of the statistics combinations.
+%We thus fix $\kmax^\mathrm{\pgmsh}=0.37\,\hMpc$, it maximum.
+
+% In Figure~\ref{fig:scale_dependence_fob3_nbars}, we show the figure of bias for the SHAMe high-fidelity mock for the three key parameters $\om$, $\sig$, and $\bo$ combined, as a function of the $\kmax$ of $\bispec$ and $\pgm$; when varying $\kmax^\mathrm{\bispecsh}$, we fix $\kmax^\mathrm{\pgmsh}=0.25\,\hMpc$, and when varying $\kmax^\mathrm{\pgmsh}$ we fix $\kmax^\mathrm{\bispecsh}=0.25\,\hMpc$.
+% We see that using only $\pk+\bispec$ results in a bias moderately above $1\sigma$ for all number density samples, regardless of $\kmax$; this is likely largely a result of projection effects, as we have found in earlier tests.
+% When including the galaxy-matter power spectrum, $\stats$, the inference is accurate for all number densities to $1\sigma$ up until $\kmax^\mathrm{\bispecsh}=0.25\,\hMpc$, where the lower number density samples begin to exhibit a slight bias.
+% This aligns with the findings of \cite{pellejero_ibanez_validation_2026} that validated the hybrid bias expansion down to $\kmax=0.25\,\hMpc$.
+
+% The statistics combination $\pk+\pgm$ results in accurate inference for all number densities through $\kmax^\mathrm{\pgmsh}=0.37\,\hMpc$.
+% However, when additionally adding $\bispec$, the inference becomes biased pushing below $\kmax^\mathrm{\pgmsh}=0.25\,\hMpc$.
+% \ksf{anything to cite/mention for the cross-power-spectrum accuracy?}
+% It is initially odd that pushing $\pgm$ to smaller scales results in a bias only when including the $\bispec$; we speculate that this could be because our noise model does not account for noise in $\pgm$, though further investigation is merited.
+% While here we have shown the dependence varying the $\kmax$ of only one statistic at a time, we also check the grid of combinations for $\kmax^\mathrm{\bispecsh}$ and $\kmax^\mathrm{\pgmsh}$, and find $\kmax^\mathrm{\bispecsh}=\kmax^\mathrm{\pgmsh}=0.25\,\hMpc$ to be the optimal combination of limiting scales; pushing either or both to smaller scales results in further bias.
+% We also note that there is no clear trend with number density across the range tested.
 
 
 \begin{figure}
@@ -753,11 +753,10 @@ We also note that there is no clear trend with number density across the range t
     \label{fig:scale_dependence_fom_nbars}
     \end{figure}
 
-\mpi{$k$-units missing in the plots too.} We explore the dependence of the figure of merit on the maximum scale included in the inference in Figure~\ref{fig:scale_dependence_fom_nbars}.
+We explore the dependence of the figure of merit on the maximum scale included in the inference in Figure~\ref{fig:scale_dependence_fom_nbars}.
 We show the FoM for the three key parameters for the SHAMe high-fidelity mocks at each of the three number densities tested, for all statistics combinations.
-For $\kmax<0.25\,\hMpc$, we apply the same $\kmax$ for all three statistics; for $\kmax>0.25\,\hMpc$, we fix $\kmax^\mathrm{\pgmsh} = \kmax^\mathrm{\bispecsh}=0.25\,\hMpc$ (the fiducial values chosen based on the FoB analysis above) and only include higher $k$ for $\pgg$.
-We first see that higher number density samples consistently result in higher precision constraints, with the increases strongest for $\bo$, as we saw for $\stats$ in \S\ref{sec:res_shame}, though the difference in information gain as a function of maximum scale does not display a clear trend.
-
+For $\kmax<0.25\,\hMpc$, we apply the same $\kmax$ for all three statistics; for $\kmax>0.25\,\hMpc$, we fix $\kmax^\mathrm{\bispecsh}=0.25\,\hMpc$ (the fiducial values chosen based on the FoB analysis above).
+We first see that higher number density samples generally result in higher precision constraints.
 We find that for nearly all of the statistics combinations, parameters, and number densities, there is a significant increase in precision from $\kmax=0.1\,\hMpc$ to $\kmax=0.25\,\hMpc$.
 The exception is $\pk$ alone for $\sig$; the information content is already saturated at larger scales.
 Interestingly, there is not signficant information gain for most statistics combinations and parameters beyond $\kmax=0.25\,\hMpc$.
@@ -775,14 +774,14 @@ For each of these combinations of the number of cosmology and bias parameters, w
 \begin{figure}
 \centering
 \includegraphics[width=\columnwidth]{figures/fig10_convergence_pgg_b_pgm.pdf}
-\caption{Convergence of the inference with training set size, for $\pk+\bispec+\pgm$ on the coverage test set for the three key parameters $\om$, $\sig$, and $\bo$ combined. The top panel shows the figure of merit (FoM), and the bottom panel shows the figure of bias (FoB), normalized by the 68th percentile of the $\chi^2$ distribution for three dimensions (corresponding to the three parameters); the median values over the coverage set are shown. The opacity indicates the number of training cosmologies. Increasing the number of training points continues to increases the precision, with the number of cosmologies and bias parameter sets contributing similar precision. \ksf{make legend bigger} \ksf{TODO note that this is with only the inner 500, as in the coverage tests}}
+\caption{Convergence of the inference with training set size for $\pk+\bispec+\pgm$ for the three key parameters $\om$, $\sig$, and $\bo$ combined, for the half of the mocks of the coverage set closest to the center of the prior across these parameters. The top panel shows the figure of merit (FoM), and the bottom panel shows the figure of bias (FoB), normalized by the 68th percentile of the $\chi^2$ distribution for three dimensions (corresponding to the three parameters); the median values over the coverage set are shown. The opacity indicates the number of training cosmologies. Increasing the number of training points continues to increases the precision, with the number of cosmologies and bias parameter sets contributing similar precision. \ksf{make legend bigger} \ksf{TODO note that this is with only the inner 500, as in the coverage tests}}
 \label{fig:convergence_pgg_b_pgm}
 \end{figure}
 
 \begin{figure*}
 \centering
 \includegraphics[width=\textwidth]{figures/fig11_convergence_all_combos.pdf}
-\caption{Convergence of the inference with training set size, for all the statistics combinations on the coverage test set for the three key parameters $\om$, $\sig$, and $\bo$ individually. The top row shows the figure of merit (FoM) and the bottom row shows the figure of bias (FoB); the median values over the coverage set are shown. The opacity indicates the number of training cosmologies, and the dashed line indicates the expectation for an unbiased Gaussian distribution. The FoM increases with training set size for most statistics and parameters, and most reach an FoB around or below $1\sigma$. \ksf{TODO note that this is with only the inner 500, as in the coverage tests} \ksf{missing all other stats combos}}
+\caption{Convergence of the inference with training set size, shown for all the statistics combinations for the key parameters $\om$, $\sig$, and $\bo$ individually, on the half of the mocks of the coverage set closest to the center of the prior across these three parameters. The top row shows the figure of merit (FoM) and the bottom row shows the figure of bias (FoB); the median values over the coverage set are shown. The opacity indicates the number of training cosmologies, and the dashed line indicates the expectation for an unbiased Gaussian distribution. The FoM increases with training set size for most statistics and parameters, and most reach an FoB around or below $1\sigma$. \ksf{TODO note that this is with only the inner 500, as in the coverage tests} \ksf{missing all other stats combos}}
 %  \ksf{not reaching 0.8 because network not good enough? non-gaussian?} \ksf{try with cosmic variance set?} \ksf{reach theory floor bc have addl source of noise; network + data vector, projection effects} \ksf{om probs comes mostly for geometric aspects of power spec (??)} \ksf{takeaway is that many are still not  converged. ref how many sims paper - but diff research question, number for emulator vs sbi?}
 \label{fig:convergence_all_combos}
 \end{figure*}
@@ -971,21 +970,13 @@ However, the results empirically demonstrate that this is a useful way to valida
 
 \begin{figure*}
 \centering
-\includegraphics[width=\textwidth]{figures/figB1_cosmic_variance_full_posteriors.pdf}
-\caption{Full posterior contours for the cosmic variance test set, inferred on the mean of the data vectors across this set. \ksf{concerned about bs2 offset}}
-\label{fig:cosmic_variance_full_posteriors}
-\end{figure*}
-
-\begin{figure*}
-\centering
-\includegraphics[width=\textwidth]{figures/figB2_shame_full_posteriors.pdf}
+\includegraphics[width=\textwidth]{figures/figB_shame_full_posteriors.pdf}
 \caption{Full posterior contours for the out-of-distribution SHAMe high-fidelity test mock with $\nbarfid$.}
 \label{fig:shame_full_posteriors}
 \end{figure*}
 
 We show the full contour plots for all statistics combinations considered, for all of the varied parameters: the two cosmological parameters, four bias parameters, and five noise parameters.
-Figure~\ref{fig:cosmic_variance_full_posteriors} shows the posteriors inferred from the mean of the data vectors of the 1,000-mock cosmic variance test set.
-Figure~\ref{fig:shame_contours} shows the inference on the out-of-distribution SHAMe high-fidelity mock at fiducial number density, $\nbarfid$.
+Figure~\ref{fig:shame_full_posteriors} shows the inference on the out-of-distribution SHAMe high-fidelity mock at fiducial number density, $\nbarfid$.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
