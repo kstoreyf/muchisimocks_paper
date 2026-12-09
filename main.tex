@@ -129,7 +129,7 @@ To test generalizability, we consider an independent $N$-body simulation populat
 %We find that $\pgm$ is critical for breaking parameter degeneracies, and that including $\bispec$ improves precision, on $\om$ by $\PrecPctShameOodFidPkPgmBVsPkPgmOmegaC\%$, $\sig$ by $\PrecPctShameOodFidPkPgmBVsPkPgmSigmaEight\%$ and $\bo$ by $\PrecPctShameOodFidPkPgmBVsPkPgmBo\%$.
 %\new{We find $\pk$ alone constrains $\om$ well but suffers from projection effects for $\sig$ and $\bo$; including $\bispec$ does not improve this, but does provide tight and unbiased constraints on higher order bias parameters $\bt$ and $\bs$. 
 %We show that $\pgm$ is critical for breaking parameter degeneracies, with the full statistics combination resulting in a $\RelErrShameOodFidPkPgmBSigmaEight\%$ constraint on $\sig$ and $\RelErrShameOodFidPkPgmBOmegaC\%$ on $\om$.}
-\new{We find that $\pgm$ is critical for breaking parameter degeneracies, with the full statistics combination contraining $\sig$ to $\RelErrShameOodFidPkPgmBSigmaEight\%$ and $\om$ to $\RelErrShameOodFidPkPgmBOmegaC\%$, and that $\bispec$ drives the constraints on the higher order bias parameters.}
+\new{We find that $\pgm$ is critical for breaking parameter degeneracies, with the full statistics combination constraining $\sig$ to $\RelErrShameOodFidPkPgmBSigmaEight\%$ and $\om$ to $\RelErrShameOodFidPkPgmBOmegaC\%$, and that $\bispec$ drives the constraints on the higher order bias parameters.}
 In convergence tests, we find that while $\sim$20,000 mocks are sufficient for $\pgg$, beyond 320,000 are necessary for $\stats$, and that additional bias parameter sets \new{yield gains similar to those from additional cosmologies}.
 %These findings are useful for guiding future SBI approaches for galaxy clustering and demonstrate a promising path towards robust and optimal inference.
 These findings guide the way for robust SBI for galaxy clustering.
@@ -656,7 +656,7 @@ The uncertainties as given by the predicted posteriors are well-calibrated for a
 \end{figure*}
 
 The results of our SBI pipeline on our SHAMe high-fidelity test mock with fiducial number density $\nbarfid$ are shown in Figure~\ref{fig:shame_contours} for the cosmological parameters $\om$ and $\sig$ and the bias parameters $\bo$, $\bt$, $\bs$, and $\bl$ (the full contours are shown in Figure~\ref{fig:shame_full_posteriors}).
-We obtain unbiased constraints on the cosmological parameters when using the full statistics combination, with $\om$ and $\sig$ within $1\sigma$ from the true values.
+We obtain precise, unbiased constraints on the cosmological parameters when using the full statistics combination, with $\om$ and $\sig$ within $1\sigma$ from the true values, with a precision of $\RelErrShameOodFidPkPgmBOmegaC\%$ and $\RelErrShameOodFidPkPgmBSigmaEight\%$ respectively.
 The trends for the statistics generally follow those seen in the cosmic variance test set (\S\ref{sec:res_indist} and Figure~\ref{fig:cosmic_variance_contours}), with $\pgm$ breaking the degeneracy between $\sig$ and $\bo$, and $\bispec$ improving constraints significantly for the bias parameters and moderately for the cosmological parameters.
 When including $\pgm$ compared to $\pk$ alone, we obtain a $\PrecPctShameOodFidPkPgmVsPkOmegaC\%$ improvement in precision on $\om$, a $\PrecFactorShameOodFidPkPgmVsPkSigmaEight\times$ improvement on $\sig$, and a $\PrecFactorShameOodFidPkPgmVsPkBo\times$ improvement on $\bo$; additionally including $\bispec$ does not change the cosmological parameter constraints but does improve $\bo$ by $\PrecPctShameOodFidPkPgmBVsPkPgmBo\%$, $\bt$ by $\PrecFactorShameOodFidPkPgmBVsPkPgmBt\times$, and $\bl$ by $\PrecFactorShameOodFidPkPgmBVsPkPgmBL\times$ compared to $\pk+\pgm$.
 
@@ -725,10 +725,10 @@ To assess the precision, we use the figure of merit (FoM), defined as
 which is the inverse of the volume of the allowed region, such that a higher FoM indicates tighter constraints. 
 Again we compute $\mathcal{C}$ only across the subspace considered; in one dimension, this reduces to $\mathrm{FoM}_\mathrm{1D} = 1/\sigma_\theta$.
 
-In Figure \ksf{TODO}, we show the figure of bias for the SHAMe high-fidelity mock for the three key parameters as a function of the overall $\kmax$ value.
+\ksf{in the process of updating this figure and paragraphs!}
+In Figure XX, we show the figure of bias for the SHAMe high-fidelity mock for the three key parameters as a function of the overall $\kmax$ value.
 For the bispectrum, we cap the $\kmax^\mathrm{\bispecsh}$ at $0.24\,\hMpc$; we check pushing to higher $k$ and interestingly find stable results, though we still keep this limit to be conservative.
 We see that the bias is generally stable and under 1$\sigma$, with the FoB increasing for the lowest number density sample.
-We find 
 
 %We find that the figure of bias for the key parameters remains unbiased up to $\kmax=0.37$, the Nyquist frequency, for both $\pgm$ and $\bispec$ for all of the statistics combinations.
 %We thus fix $\kmax^\mathrm{\pgmsh}=0.37\,\hMpc$, it maximum.
@@ -760,12 +760,13 @@ We first see that higher number density samples generally result in higher preci
 We find that for nearly all of the statistics combinations, parameters, and number densities, there is a significant increase in precision from $\kmax=0.1\,\hMpc$ to $\kmax=0.25\,\hMpc$.
 The exception is $\pk$ alone for $\sig$; the information content is already saturated at larger scales.
 Interestingly, there is not signficant information gain for most statistics combinations and parameters beyond $\kmax=0.25\,\hMpc$.
-We find that the strongest increases in the FoM from $\kmax^\mathrm{all}=0.2\,\hMpc$ to $\kmax^\mathrm{\pggsh}=0.37\,\hMpc$ is for $\sig$; for the fiducial number density $\nbarfid$, we find that constraints with $\pk+\pgm$ increase by $\FoMIncrPctShameOodFidPkPgmSigmaEightKmaxMaxVsKmaxEFT\%$ and with $\stats$ by $\FoMIncrPctShameOodFidPkPgmBSigmaEightKmaxMaxVsKmaxEFT\%$.
-These are quite significant gains; this demonstrates the value of using the hybrid bias expansion approach in comparison to EFT approaches, which are limited to $k\sim0.1$--$0.2\,\hMpc$ \mpi{references?} \ksf{i reference these in intro, but fair will add here too!}.
+We find that the strongest increases in the FoM from $\kmax^\mathrm{all}=0.2\,\hMpc$ to $\kmax^\mathrm{\pggsh}=0.37\,\hMpc$ is for $\sig$; for the fiducial number density $\nbarfid$, we find that constraints with $\pk+\pgm$ increase by $\FoMIncrPctShameOodFidPkPgmSigmaEightKmaxMaxVsKmaxEFT\%$ and with $\stats$ by $\FoMIncrPctShameOodFidPkPgmBSigmaEightKmaxMaxVsKmaxEFT\%$ \ksf{TODO add values for other cosmo params}.
+These significant gains demonstrate the value of using the hybrid bias expansion approach in comparison to EFT approaches, which are limited to $k\sim0.1$--$0.2\,\hMpc$ \citep{tucci_eftoflss_2024novell-masot_full-shape_2025,adame_desi_2025}.
 
 
 \subsection{Dependence on number of cosmologies and bias parameter sets}
 
+\ksf{TODO still in the process of updating!}
 We explore the convergence of our inference with the number of training data points.
 We vary the number of cosmologies by selecting only a subset of cosmologies to train the network with, choosing $N_\mathrm{cosmo}=500,1000,2000,4000,6000,8000,10000$; the subsets are nested to minimize random variance.
 To vary the number of bias parameters, we train on each layer of the nested Latin hypercube of bias and noise parameters, resulting in a range of bias parameters per cosmology: $N_\mathrm{bias}=1,2,4,8,16,32$. 
@@ -832,7 +833,8 @@ Using neural posterior estimation on the nonlinear dark matter power spectrum do
 This stands somewhat in contrast to our finding, that on the one hand 2,000 cosmologies provide comparable results to 10,000 given an equal total number of simulations (including multiple galaxy bias parameter sets), and on the other that even 320,000 total training data points does not seem to saturate the precision.
 However, our convergence findings are not directly comparable, as their work analyzes a matter field statistic and does not sample galaxy bias parameters, so we would expect that their setup requires fewer simulations.
 \cite{tucci_eftoflss_2024} also analyze the convergence of their EFT-based SBI approach with the number of simulations, finding that at fixed cosmology $10^5$ simulations are required to converge in the inference of the bias parameters.
-In the free-cosmology case with one cosmological parameter, the inference is slower to converge, and is not clearly fully converged at their maximum $5\times10^5$ simulations; this is in line with our results that upwards of $10^5$ simulations are required for convergence. \dsj{Ours also doesn't converage, and we do not know how many we would need to converge, but it looks like $\gg10^5$. ``Upwards of $10^5$'' doesn't make this clear.} \ksf{fair point i will edit this text once we have clear final results!}
+In the free-cosmology case with one cosmological parameter, the inference is slower to converge, and is not clearly fully converged at their maximum $5\times10^5$ simulations; this is in line with our results that the network is still note converged at 320,000 mocks for the full statistics combination.
+\ksf{TODO include bartlett/derose paper}
 
 \new{Our finding that even 320,000 training data points do not result in converged inference are important in interpreting our results and guiding future SBI approaches.
 First, this means it is possible that our estimations of the precision gain from additional statistics are not stable.
@@ -877,10 +879,10 @@ In addition to the in-distribution tests sets described above, we apply our mode
 
 Our specific findings are the following:
 \begin{itemize}
-    \item Inference with $\pk$ alone suffers from strong projection effects, resulting in biased $\sig$ even for the in-distribution test sets; this holds even when additionally including $\bispec$. Including $\pgm$, which is related to the  galaxy--galaxy lensing observable, results in unbiased inference of $\om$, $\sig$, and $\bo$, as it breaks parameter degeneries and ameliorates projection effects (see Figs. \ref{fig:cosmic_variance_contours} and \ref{fig:coverage_binned_diff}).
-    \item We recover unbiased cosmological parameters on the out-of-distribution SHAMe high-fidelity mock, validating the robustness of our model. This holds down to scales of $\kmax=0.37\,\hMpc$ for the galaxy--galaxy power spectrum, and $\kmax=0.25\,\hMpc$ for the galaxy--matter cross spectrum and the galaxy bispectrum (see Figs. \ref{fig:shame_contours} and \ref{fig:scale_dependence_fob3_nbars}).
-    \item Increasing the number of bias parameter sets applied to each cosmology achieves a similar precision and accuracy as increasing the number of cosmologies, for the same total number of points, beyond a minimum of around 2,000 cosmologies (see Fig. \ref{fig:convergence_all_combos}). This could be a very helpful result, as augmenting with more galaxy bias combinations is far faster than generating mocks at new cosmologies.
+    \item Inference with $\pk$ alone suffers from strong projection effects, resulting in biased $\sig$ even for the in-distribution test sets; this holds even when additionally including $\bispec$. Including $\pgm$, which is related to the  galaxy--galaxy lensing observable, results in unbiased inference of cosmological parameters $\om$ and $\sig$, as it breaks parameter degeneries and ameliorates projection effects (see Figs. \ref{fig:cosmic_variance_contours} and \ref{fig:coverage_binned_diff}).
+    \item We recover unbiased cosmological parameters on the out-of-distribution SHAMe high-fidelity mock, validating the robustness of our model. This holds down to scales of $\kmax=0.37\,\hMpc$ for the power spectra and $\kmax=0.25\,\hMpc$ for the galaxy bispectrum (see Figs. \ref{fig:shame_contours} and \ref{fig:scale_dependence_fob3_nbars}). We obtain precise constraints on $\om$ of $\RelErrShameOodFidPkPgmBOmegaC\%$ and $\sig$ of  $\RelErrShameOodFidPkPgmBSigmaEight\%$. The higher order bias parameters $\bt$ and $\bs$ are also accurately constrained, driven by $\bispec$. The $\bo$ parameter is recovered with a slight bias, which can be largely explained by a combination of cosmic variance, projection effects, and noise model mismatch. 
     \item For $\pk$ alone, around 20,000 training mocks are required for inference to converge and information content to saturate; for the full statistics combination $\stats$, the precision continues to increase even with 320,000 training points, indicating that additional mocks (or improved SBI procedures) are needed to saturate the information in those statistics (see Fig. \ref{fig:convergence_pgg_b_pgm}).
+    \item Increasing the number of bias parameter sets applied to each cosmology achieves a similar precision and accuracy as increasing the number of cosmologies, for the same total number of points, beyond a minimum of around 2,000 cosmologies (see Fig. \ref{fig:convergence_all_combos}). This could be a very useful result, as augmenting with more galaxy bias combinations is far faster than generating mocks at new cosmologies.
 \end{itemize}
 
 The \mmocks suite will be publicly available, and is useful for various analyses exploring the information content in galaxy clustering.
